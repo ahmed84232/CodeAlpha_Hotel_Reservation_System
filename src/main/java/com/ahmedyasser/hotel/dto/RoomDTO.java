@@ -5,7 +5,6 @@ import com.ahmedyasser.hotel.enums.RoomType;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
-import org.springframework.data.relational.core.sql.In;
 
 @Data
 @Builder

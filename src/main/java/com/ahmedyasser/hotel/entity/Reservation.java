@@ -3,7 +3,6 @@ package com.ahmedyasser.hotel.entity;
 import com.ahmedyasser.hotel.dto.ReservationDTO;
 import com.ahmedyasser.hotel.enums.ReservationStatus;
 import jakarta.persistence.*;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

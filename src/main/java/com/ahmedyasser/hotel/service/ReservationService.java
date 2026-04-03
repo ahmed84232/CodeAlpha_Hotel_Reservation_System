@@ -11,7 +11,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -44,7 +43,6 @@ public class ReservationService {
     @Transactional
     public ReservationDTO bookRoom(ReservationDTO dto) {
 
-        // Validate dates
         if (dto.getCheckOutDate().isBefore(dto.getCheckInDate()) ||
                 dto.getCheckOutDate().isEqual(dto.getCheckInDate())) {
             throw new ResponseStatusException(
@@ -53,11 +51,9 @@ public class ReservationService {
             );
         }
 
-        // Get Room
         Room room = roomDao.findById(dto.getRoomId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Room not found"));
 
-        // Check overlapping bookings
         boolean exists = reservationDao.existsOverlappingReservation(
                 room.getId(),
                 dto.getCheckInDate(),
@@ -71,7 +67,6 @@ public class ReservationService {
             );
         }
 
-        // Create Reservation
         Reservation reservation = Reservation.build(dto, room);
         Reservation savedReservation = reservationDao.save(reservation);
 
